@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/sbecker59/datadog-smart-menu/compare/datadog-smart-menu-v1.2.0...datadog-smart-menu-v1.3.0) (2026-12-19)
+
+
+### Features
+
+* keep user identity on device and bundle popup font ([#10](https://github.com/sbecker59/datadog-smart-menu/issues/10)) ([c82c390](https://github.com/sbecker59/datadog-smart-menu/commit/c82c3902e6e68f2c4b2c89023714afe889ff4713))
+
 ## [1.2.0](https://github.com/sbecker59/datadog-smart-menu/compare/datadog-smart-menu-v1.1.0...datadog-smart-menu-v1.2.0) (2026-08-22)
 
 
