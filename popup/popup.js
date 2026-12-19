@@ -14,15 +14,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 async function loadSettings() {
   return new Promise((resolve) => {
-    chrome.storage.sync.get(['settings', 'detectedUserInfo'], (result) => {
-      if (result.settings) {
-        currentSettings = { ...DEFAULT_SETTINGS, ...result.settings };
-      }
-      if (result.detectedUserInfo) {
-        detectedUserInfo = result.detectedUserInfo;
-      }
-      updateUI();
-      resolve();
+    chrome.storage.sync.get('settings', (syncResult) => {
+      chrome.storage.local.get('detectedUserInfo', (localResult) => {
+        if (syncResult.settings) {
+          currentSettings = { ...DEFAULT_SETTINGS, ...syncResult.settings };
+        }
+        if (localResult.detectedUserInfo) {
+          detectedUserInfo = localResult.detectedUserInfo;
+        }
+        updateUI();
+        resolve();
+      });
     });
   });
 }

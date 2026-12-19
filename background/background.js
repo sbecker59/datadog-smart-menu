@@ -12,6 +12,10 @@ const DATADOG_TAB_PATTERNS = [
 
 // Initialize extension settings on install
 chrome.runtime.onInstalled.addListener(async () => {
+  // User identity (email, name, roles) is kept on this device only:
+  // drop any copy that older versions saved in chrome.storage.sync.
+  await chrome.storage.sync.remove('detectedUserInfo');
+
   const existing = await chrome.storage.sync.get('settings');
   if (!existing.settings) {
     await chrome.storage.sync.set({ settings: DEFAULT_SETTINGS });
@@ -46,12 +50,11 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 
   if (request.action === 'SAVE_SETTINGS') {
-    const dataToSave = { settings: request.settings };
     if (request.detectedUserInfo) {
-      dataToSave.detectedUserInfo = request.detectedUserInfo;
+      chrome.storage.local.set({ detectedUserInfo: request.detectedUserInfo });
     }
 
-    chrome.storage.sync.set(dataToSave, () => {
+    chrome.storage.sync.set({ settings: request.settings }, () => {
       updateBadge(request.settings);
       
       // Notify active Datadog tabs to re-apply menu filters
@@ -74,7 +77,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       chrome.action.setBadgeBackgroundColor({ color: '#7C3AED' });
     }
     if (request.detectedUserInfo) {
-      chrome.storage.sync.set({ detectedUserInfo: request.detectedUserInfo });
+      chrome.storage.local.set({ detectedUserInfo: request.detectedUserInfo });
     }
   }
 
